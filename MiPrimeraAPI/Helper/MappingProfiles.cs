@@ -18,6 +18,8 @@ namespace MiPrimeraAPI.Helper
             CreateMap<ReviewerDto, Reviewer>();
             CreateMap<Anime, AnimeDetailDto>();
             CreateMap<Review, ReviewDetailsDto>();
+            //CreateMap<User, UserCreationDto>();
+            CreateMap<UserCreationDto, User>();
         }
     }
 }

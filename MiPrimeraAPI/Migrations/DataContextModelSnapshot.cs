@@ -117,9 +117,36 @@ namespace MiPrimeraAPI.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
+                    b.HasIndex("UserId")
+                        .IsUnique();
+
                     b.ToTable("Reviewers");
+                });
+
+            modelBuilder.Entity("MiPrimeraAPI.Models.User", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Password")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Users");
                 });
 
             modelBuilder.Entity("MiPrimeraAPI.Models.Anime", b =>
@@ -152,6 +179,17 @@ namespace MiPrimeraAPI.Migrations
                     b.Navigation("Reviewer");
                 });
 
+            modelBuilder.Entity("MiPrimeraAPI.Models.Reviewer", b =>
+                {
+                    b.HasOne("MiPrimeraAPI.Models.User", "User")
+                        .WithOne("Reviewer")
+                        .HasForeignKey("MiPrimeraAPI.Models.Reviewer", "UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("MiPrimeraAPI.Models.AnimationStudio", b =>
                 {
                     b.Navigation("Animes");
@@ -165,6 +203,12 @@ namespace MiPrimeraAPI.Migrations
             modelBuilder.Entity("MiPrimeraAPI.Models.Reviewer", b =>
                 {
                     b.Navigation("Reviews");
+                });
+
+            modelBuilder.Entity("MiPrimeraAPI.Models.User", b =>
+                {
+                    b.Navigation("Reviewer")
+                        .IsRequired();
                 });
 #pragma warning restore 612, 618
         }

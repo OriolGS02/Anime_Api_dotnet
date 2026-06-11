@@ -24,7 +24,7 @@ namespace MiPrimeraAPI.Controllers
             _animeRepository = animeRepository;
             _animationStudioRepository = animationStudioRepository;
             _reviewRepository = reviewRepository;
-            //passem tots els sutdios per poder afagir l'estudi que li pertoca al anime
+            //passem tots els studios per poder afagir l'estudi que li pertoca al anime
             _mapper = mapper;
         }
 
